@@ -67,8 +67,8 @@ select count(*) from test ;
 │  count_star()  │
 │     int64      │
 ├────────────────┤
-│    2100000     │
-│ (2.10 million) │
+│    1000000     │
+│  (1 million)   │
 └────────────────┘
 ```
 
@@ -78,7 +78,7 @@ Dump to Parquet
 -- dump to parquet
 COPY test TO 'test-data/test-1mil.parquet' (FORMAT parquet);
 
--- get file size .. for our test 21 Million records, 53 mb
+-- get file size .. for our test 1 Million records, 42 mb
 SELECT filename, size / 1024.0 / 1024.0 AS size_mb FROM read_blob('data/test.parquet');
 
 ```
