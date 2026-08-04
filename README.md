@@ -58,9 +58,9 @@ SHOW TABLES;
 
 ```
 
-Load the same file in another 20 times .. 2.1 Million records
+Load the same file in another 9 times .. 1 Million records
 ```sql
-INSERT INTO test SELECT s.* FROM 'test-data/sample.csv' AS s, range(20);
+INSERT INTO test SELECT s.* FROM 'test-data/sample.csv' AS s, range(9);
 
 select count(*) from test ;
 ┌────────────────┐
@@ -76,7 +76,7 @@ Dump to Parquet
 
 ```sql
 -- dump to parquet
-COPY test TO 'data/test.parquet' (FORMAT parquet);
+COPY test TO 'test-data/test-1mil.parquet' (FORMAT parquet);
 
 -- get file size .. for our test 21 Million records, 53 mb
 SELECT filename, size / 1024.0 / 1024.0 AS size_mb FROM read_blob('data/test.parquet');
